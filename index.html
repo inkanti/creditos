@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingreso de Crédito</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0} /*#1a3a5c*/
+body{font-family:Arial,sans-serif;background:#f0f4f8;color:#1e2a38}
+header{background: #4abdb3;color:#431111;padding:16px 24px}
+header h1{font-size:18px;margin:0}
+header p{font-size:12px;opacity:.8;margin:4px 0 0}
+
+header {
+  position: relative;
+  padding: 20px;
+}
+
+.logo {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+}
+
+.logo img {
+  max-width: 75px;
+}
+.wrap{max-width:900px;margin:24px auto;padding:0 16px 60px}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#1a3a5c;border-bottom:2px solid #1a3a5c;padding-bottom:5px;margin:24px 0 12px}
+.card{background:#fff;border:1px solid #cdd4de;border-radius:8px;padding:18px 20px;margin-bottom:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.row:last-child{margin-bottom:0}
+.col{flex:1;min-width:180px}
+.col.full{flex:100%}
+.col.half{flex:1;min-width:140px}
+label{display:block;font-size:11px;font-weight:700;color:#555;margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border:1px solid #cdd4de;border-radius:5px;font-size:13px;background:#fafbfc}
+input[readonly]{background:#e8f4fd;color:#1a5276;font-weight:600}
+.gar-block{border:1px solid #cdd4de;border-radius:6px;padding:14px;margin-bottom:10px;background:#fafbfc;position:relative}
+.gar-block h4{font-size:12px;font-weight:700;color:#1a3a5c;margin-bottom:10px}
+.dest-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dest-row span{font-weight:700;font-size:13px;min-width:20px}
+.dest-row input{flex:1} /*#1a3a5c*/
+.btn-add{background: #26b8a6;color:#fff;border:none;border-radius:5px;padding:7px 14px;font-size:12px;cursor:pointer;margin-top:6px}
+.btn-remove{background:#c0392b;color:#fff;border:none;border-radius:4px;padding:4px 9px;font-size:11px;cursor:pointer}
+.btn-remove-gar{background:#c0392b;color:#fff;border:none;border-radius:4px;padding:3px 8px;font-size:11px;cursor:pointer;position:absolute;top:10px;right:10px}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px} /*#fff*/
+.btn-clear{background: #a9cf4b;color:#1a3a5c;border:2px solid #1a3a5c;padding:10px 22px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-gen{background:#088f83;color:#fff;border:none;padding:10px 26px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+footer{font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="acecenta.png"  alt="Logotipo"> </div>
+  <h1>🏦 Ingreso de Créditos</h1>
+  <p>Complete todos los campos para generar el documento</p>
+  
+  
+</header>
+<div class="wrap">
+
+  <div class="sec">📋 Datos del Asociado</div>
+  <div class="card">
+    <div class="row">
+      <div class="col half"><label>Número de Asociado *</label><input id="fNum" placeholder="Ej. 14207"></div>
+      <div class="col"><label>Nombre del Asociado *</label><input id="fNombre" placeholder="Ej. Ana Maria Soriano"></div>
+    </div>
+  </div>
+
+  <div class="sec">💰 Datos del Crédito</div>
+  <div class="card">
+    <div class="row">
+     <div class="col"><label>Forma de Pago *</label>
+        <select id="fLinea">
+          <option value="">-- Seleccione --</option>
+          <option>MYPE - Pequeña Empresa</option><option>MYPE - Microempresa</option><option>MYPE - Vivienda Habitacional</option><option>CONSUMO - Empleados</option><option>CONSUMO - Multidestino</option>
+          <option>CONSUMO - Crediremesas</option><option>CONSUMO - Pensionados</option><option>CONSUMO - Vivienda</option><option>CONSUMO - Consumo</option>
+          <option>AGROPECUARIO - Agrícola</option><option>AGROPECUARIO - Pecuario</option><option>AGROPECUARIO - Acuicola</option><option>AGROPECUARIO - Vivienda</option>
+        </select>
+      </div>
+      <!-- <div class="col full"><label>Línea de Crédito *</label><input id="fLinea" placeholder="Ej. MYPE - PEQUEÑA EMPRESA"></div>
+    -->
+    </div>
+    <div class="row">
+      <div class="col"><label>Monto Solicitado ($) *</label><input id="fMonto" type="number" step="0.01" placeholder="Ej. 35000.00"></div>
+      <div class="col"><label>Plazo (Meses) *</label><input id="fPlazo" type="number" placeholder="Ej. 180"></div>
+      <div class="col"><label>Tasa de Interés Anual (%) *</label><input id="fTasa" type="number" step="0.01" placeholder="Ej. 11.50"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label>Cuota Mensual ($) *</label><input id="fCuota" type="number" step="0.01" placeholder="Ej. 479.68"></div>
+      <div class="col"><label>Forma de Pago *</label>
+        <select id="fForma">
+          <option value="">-- Seleccione --</option>
+          <option>VENTANILLA</option><option>OID</option><option>MIXTA</option>
+        </select>
+      </div>
+      <div class="col"><label>Fuente de Fondos *</label>
+        <select id="fFuente">
+          <option value="">-- Seleccione --</option>
+          <option>PROPIOS</option><option>TERCEROS</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label>Destino del Crédito * <span style="font-weight:400;color:#999;font-size:11px">(puede agregar múltiples)</span></label>
+      <div id="destBox"></div>
+      <button class="btn-add" id="btnAddDest">＋ Agregar Destino</button>
+    </div>
+  </div>
+
+  <div class="sec">🏪 Datos del Negocio <span style="font-size:11px;font-weight:400;color:#888">(Opcional)</span></div>
+  <div class="card">
+    <div class="row">
+      <div class="col"><label>Tipo de Negocio <span style="font-weight:400;color:#aaa">(opcional)</span></label><input id="fTipoNeg" placeholder="Ej. SERVICIO – TIENDA Y DEPÓSITO"></div>
+      <div class="col"><label>Ubicación del Negocio <span style="font-weight:400;color:#aaa">(opcional)</span></label><input id="fUbicNeg" placeholder="Ej. SANTA TECLA, LA LIBERTAD"></div>
+    </div>
+  </div>
+
+  <div class="sec">🔒 Garantías *</div>
+  <div class="card">
+    <div id="garBox"></div>
+    <button class="btn-add" id="btnAddGar">＋ Agregar Garantía</button>
+  </div>
+
+  <div class="sec">👤 Ejecutivo y Agencia</div>
+  <div class="card">
+    <div class="row">
+      <div class="col"><label>Asesor / Ejecutivo de Crédito *</label><input id="fEjec" placeholder="Ej. MIGUEL GUERRERO"></div>
+      <!--<div class="col"><label>Agencia *</label><input id="fAgencia" placeholder="Ej. SANTA TECLA"></div> -->
+      <div class="col"><label>Agencia *</label>
+        <select id="fAgencia">
+          <option value="">-- Seleccione --</option>
+          <option>Santa Tecla</option><option>Metrocentro Lourdes</option><option>Metrocentro San Salvador</option><option>Salvador del Mundo</option>
+          <option>Altavista</option><option>Plaza Mundo</option><option>Jiquilisco</option><option>San Jose Guayabal</option><option>Zacatecoluca</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-clear" id="btnClear">🗑 Limpiar</button>
+    <button class="btn-gen" id="btnGen">📄 Generar Documento Word</button>
+  </div>
+</div>
+
+<script>
+var LETS = ["A","B","C","D","E","F","G","H"];
+
+/* ---- DESTINOS ---- */
+function addDest() {
+  var box = document.getElementById("destBox");
+  var row = document.createElement("div");
+  row.className = "dest-row";
+  var sp = document.createElement("span");
+  sp.textContent = "A)";
+  var inp = document.createElement("input");
+  inp.placeholder = "Ej. COMPRA DE ACTIVO FIJO";
+  var btn = document.createElement("button");
+  btn.className = "btn-remove";
+  btn.textContent = "✕";
+  btn.onclick = function(){ box.removeChild(row); renumDest(); };
+  row.appendChild(sp); row.appendChild(inp); row.appendChild(btn);
+  box.appendChild(row);
+  renumDest();
+}
+function renumDest() {
+  var rows = document.querySelectorAll("#destBox .dest-row");
+  for(var i=0;i<rows.length;i++) rows[i].querySelector("span").textContent = LETS[i]+")";
+}
+
+/* ---- GARANTÍAS ---- */
+function addGar() {
+  var box = document.getElementById("garBox");
+  var n = box.querySelectorAll(".gar-block").length;
+  var div = document.createElement("div");
+  div.className = "gar-block";
+  var h4 = document.createElement("h4");
+  h4.textContent = "GARANTÍA " + LETS[n];
+  div.appendChild(h4);
+  if(n > 0){
+    var rb = document.createElement("button");
+    rb.className = "btn-remove-gar";
+    rb.textContent = "✕ Quitar";
+    rb.onclick = function(){ box.removeChild(div); renumGar(); };
+    div.appendChild(rb);
+  }
+  var lbl = document.createElement("label");
+  lbl.textContent = "Tipo de Garantía *";
+  var sel = document.createElement("select");
+  sel.id= "Tgarantia"; // Hace que el campo sea obligatorio
+  sel.innerHTML = '<option value="">-- Seleccione --</option><option value="HIPOTECA">HIPOTECA</option></option><option value="FIADOR_HIPOTECARIO">FIADOR HIPOTECARIO</option><option value="FIADOR">FIADOR/A</option><option value="PRENDA">PRENDA</option>';
+  sel.style.marginBottom = "10px";
+  
+  var fields = document.createElement("div");
+  sel.onchange = function(){ buildGarFields(fields, sel.value); };
+  div.appendChild(lbl); div.appendChild(sel); div.appendChild(fields);
+  box.appendChild(div);
+}
+function renumGar() {
+  var blocks = document.querySelectorAll("#garBox .gar-block");
+  for(var i=0;i<blocks.length;i++) blocks[i].querySelector("h4").textContent = "GARANTÍA " + LETS[i];
+}
+function mkRow(){ var d=document.createElement("div"); d.className="row"; return d; }
+function mkCol(lbl,inp){ var d=document.createElement("div"); d.className="col"; var l=document.createElement("label"); l.textContent=lbl; d.appendChild(l); d.appendChild(inp); return d; }
+function mkInp(ph,type){ var i=document.createElement("input"); i.placeholder=ph; if(type) i.type=type; return i; }
+
+function buildGarFields(c, tipo) {
+  c.innerHTML = "";
+  if(tipo === "HIPOTECA"){
+    var r1=mkRow(), r2=mkRow(), r3=mkRow();
+    var iInm=mkInp("Ej. URBANO"), iMat=mkInp("Ej. 30000020-00000");
+    var iDir=mkInp("Ej. URB. CAMPOS VERDES, LOURDES, COLON, LA LIBERTAD");
+    var iArea=mkInp("Ej. 88.2000","number"), iVal=mkInp("Ej. 45700.00","number");
+    var iPct=mkInp("Ej. 80","number"), iCob=mkInp("Se calculara Automatico","number");
+    iInm.className="hi"; iMat.className="hm"; iDir.className="hd";
+    iArea.className="ha"; iVal.className="hv"; iPct.className="hp"; iCob.className="hc";
+    iCob.readOnly=true;
+    function calcHip(){ var v=parseFloat(iVal.value)||0; var p=parseFloat(iPct.value)||0; iCob.value=(v>0&&p>0)?(v*p/100).toFixed(2):""; }
+    iVal.oninput=calcHip; iPct.oninput=calcHip;
+    var dDir=document.createElement("div"); dDir.className="col full"; var lDir=document.createElement("label"); lDir.textContent="Dirección del Inmueble"; dDir.appendChild(lDir); dDir.appendChild(iDir);
+    r1.appendChild(mkCol("Tipo Inmueble",iInm)); r1.appendChild(mkCol("Matrícula #",iMat));
+    r2.appendChild(dDir);
+    r3.appendChild(mkCol("Área Registral (m²)",iArea)); r3.appendChild(mkCol("Valor del Inmueble ($)",iVal)); r3.appendChild(mkCol("% Cobertura",iPct)); r3.appendChild(mkCol("Valor Cobertura ($) — automático",iCob));
+    c.appendChild(r1); c.appendChild(r2); c.appendChild(r3);
+  }else if (tipo === "FIADOR_HIPOTECARIO"){
+    var r1=mkRow(), r2=mkRow(), r3=mkRow();
+    var iFiad=mkInp("Ej. NOMBRE DEL FIADOR O FIADORES");
+    var iInm=mkInp("Ej. URBANO"), iMat=mkInp("Ej. 30000020-00000");
+  
+     var iDir=mkInp("Ej. URB. CAMPOS VERDES, LOURDES, COLON, LA LIBERTAD");
+    var iArea=mkInp("Ej. 88.2000","number"), iVal=mkInp("Ej. 45700.00","number");
+    var iPct=mkInp("Ej. 80","number"), iCob=mkInp("Se calculara Automatico","number");
+    iInm.className="hif"; iMat.className="hmf"; iDir.className="hdf"; iFiad.className="hff";
+    iArea.className="haf"; iVal.className="hvf"; iPct.className="hpf"; iCob.className="hcf";
+    iCob.readOnly=true;
+    function calcHip(){ var v=parseFloat(iVal.value)||0; var p=parseFloat(iPct.value)||0; iCob.value=(v>0&&p>0)?(v*p/100).toFixed(2):""; }
+    iVal.oninput=calcHip; iPct.oninput=calcHip;
+    var dDirf=document.createElement("div"); dDirf.className="col full"; var lDirf=document.createElement("label"); lDirf.textContent="Fiadores"; dDirf.appendChild(lDirf); dDirf.appendChild(iFiad);
+    var dDir=document.createElement("div"); dDir.className="col full"; var lDir=document.createElement("label"); lDir.textContent="Dirección del Inmueble"; dDir.appendChild(lDir); dDir.appendChild(iDir);
+    r1.appendChild(mkCol("Nombre de Fiador o Fiadores",iFiad)); 
+    r1.appendChild(mkCol("Tipo Inmueble",iInm)); r1.appendChild(mkCol("Matrícula #",iMat));
+    r2.appendChild(dDir);
+    r2.appendChild(dDirf);
+    r3.appendChild(mkCol("Área Registral (m²)",iArea)); r3.appendChild(mkCol("Valor del Inmueble ($)",iVal)); r3.appendChild(mkCol("% Cobertura",iPct)); r3.appendChild(mkCol("Valor Cobertura ($) — automático",iCob));
+    c.appendChild(r1); c.appendChild(r2); c.appendChild(r3);
+  } else if(tipo === "FIADOR"){
+    var r1=mkRow(), r2=mkRow();
+    var iNom=mkInp("Ej. JOSE LUIS MARTINEZ"), iAnios=mkInp("Ej. 15","number"), iDirF=mkInp("Ej. URB. CAMPOS VERDES, LOURDES, LA LIBERTAD");
+    iNom.className="fn"; iAnios.className="fy"; iDirF.className="fd";
+    var dNom=document.createElement("div"); dNom.className="col full"; var lNom=document.createElement("label"); lNom.textContent="Nombre del Fiador/a"; dNom.appendChild(lNom); dNom.appendChild(iNom);
+    var dDirF=document.createElement("div"); dDirF.className="col full"; var lDirF=document.createElement("label"); lDirF.textContent="Dirección del Fiador/a"; dDirF.appendChild(lDirF); dDirF.appendChild(iDirF);
+    r1.appendChild(dNom); r1.appendChild(mkCol("Años de residencia",iAnios));
+    r2.appendChild(dDirF);
+    c.appendChild(r1); c.appendChild(r2);
+  } else if(tipo === "PRENDA"){
+    var r1=mkRow(), r2=mkRow();
+    var iBien=mkInp("Ej. VEHÍCULO MARCA TOYOTA, AÑO 2020"), iValP=mkInp("Ej. 15000.00","number"), iPctP=mkInp("Ej. 80","number"), iCobP=mkInp("Se calcula automáticamente");
+    iBien.className="pb"; iValP.className="pv"; iPctP.className="pp"; iCobP.className="pc"; iCobP.readOnly=true;
+    function calc(){ var v=parseFloat(iValP.value)||0; var p=parseFloat(iPctP.value)||0; iCobP.value = (v>0&&p>0) ? (v*p/100).toFixed(2) : ""; }
+    iValP.oninput=calc; iPctP.oninput=calc;
+    var dBien=document.createElement("div"); dBien.className="col full"; var lBien=document.createElement("label"); lBien.textContent="Descripción del bien"; dBien.appendChild(lBien); dBien.appendChild(iBien);
+    r1.appendChild(dBien);
+    r2.appendChild(mkCol("Valor del bien ($)",iValP)); r2.appendChild(mkCol("% de Cobertura",iPctP)); r2.appendChild(mkCol("Valor Cobertura ($) — automático",iCobP));
+    c.appendChild(r1); c.appendChild(r2);
+  }
+}
+
+/* ---- HELPERS ---- */
+function fmtNum(n){ var x=parseFloat(n||0); return isNaN(x)?"0.00":x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function UP(s){ return (s||"").toUpperCase(); }
+function esc(s){
+  return (s||"").replace(/\\/g,"\\\\").replace(/[{}]/g,"\\$&")
+    .replace(/á/g,"\\'e1").replace(/é/g,"\\'e9").replace(/í/g,"\\'ed")
+    .replace(/ó/g,"\\'f3").replace(/ú/g,"\\'fa").replace(/ñ/g,"\\'f1")
+    .replace(/Á/g,"\\'c1").replace(/É/g,"\\'c9").replace(/Í/g,"\\'cd")
+    .replace(/Ó/g,"\\'d3").replace(/Ú/g,"\\'da").replace(/Ñ/g,"\\'d1")
+    .replace(/–/g,"-").replace(/—/g,"-");
+}
+function gv(el){ return el ? el.value.trim() : ""; }
+function gu(el){ return el ? el.value.trim().toUpperCase() : ""; }
+
+/* ---- GENERAR ---- */
+function doGenerate(){
+  var num=gv(document.getElementById("fNum")), nombre=gu(document.getElementById("fNombre"));
+  var linea=gu(document.getElementById("fLinea")), monto=gv(document.getElementById("fMonto"));
+  var plazo=gv(document.getElementById("fPlazo")), tasa=gv(document.getElementById("fTasa"));
+  var cuota=gv(document.getElementById("fCuota")), forma=gv(document.getElementById("fForma"));
+  var fuente=gv(document.getElementById("fFuente")), tipoNeg=gu(document.getElementById("fTipoNeg"));
+  var ubicNeg=gu(document.getElementById("fUbicNeg")), ejec=gu(document.getElementById("fEjec"));
+  var agencia=gu(document.getElementById("fAgencia")),  tipogarant=gu(document.getElementById("Tgarantia"));
+
+  if(!num||!nombre||!linea||!monto||!plazo||!tasa||!cuota||!forma||!fuente||!ejec||!agencia||!tipogarant){
+    alert("Por favor complete todos los campos obligatorios (*)."); return;
+  }
+  var destInputs=document.querySelectorAll("#destBox .dest-row input");
+  var dests=[];
+  for(var i=0;i<destInputs.length;i++){ var v=destInputs[i].value.trim().toUpperCase(); if(v) dests.push(LETS[i]+") "+v); }
+  if(!dests.length){ alert("Ingrese al menos un destino del crédito."); return; }
+
+  var negTxt="";
+  if(tipoNeg) negTxt+=", TIPO DE NEGOCIO: "+esc(tipoNeg);
+  if(ubicNeg) negTxt+=", UBICACION DEL NEGOCIO: "+esc(ubicNeg);
+  var destTxt=dests.map(function(d){ return esc(d); }).join("\\line ");
+
+  var garLines=[];
+  var blocks=document.querySelectorAll("#garBox .gar-block");
+  for(var i=0;i<blocks.length;i++){ //
+    var b=blocks[i], L=LETS[i], sel=b.querySelector("select"), tipo=sel?sel.value:"";
+    if(tipo==="HIPOTECA"){
+      garLines.push(L+") HIPOTECA: INMUEBLE TIPO "+esc(gu(b.querySelector(".hi")))+", UBICADO EN "+esc(gu(b.querySelector(".hd")))+", CON MATRICULA #"+esc(gv(b.querySelector(".hm")))+", CON UN AREA REGISTRAL DE "+gv(b.querySelector(".ha"))+"M2. VALUADO POR $"+fmtNum(gv(b.querySelector(".hv")))+" X "+gv(b.querySelector(".hp"))+"% = $"+fmtNum(gv(b.querySelector(".hc"))));
+    }else if(tipo==="FIADOR_HIPOTECARIO"){
+      garLines.push(L+") HIPOTECA: INMUEBLE TIPO "+esc(gu(b.querySelector(".hif")))+", A NOMBRE DE "+esc(gu(b.querySelector(".hff")))+", UBICADO EN "+esc(gu(b.querySelector(".hdf")))+", CON MATRICULA #"+esc(gv(b.querySelector(".hmf")))+", CON UN AREA REGISTRAL DE "+gv(b.querySelector(".haf"))+"M2. VALUADO POR $"+fmtNum(gv(b.querySelector(".hvf")))+" X "+gv(b.querySelector(".hpf"))+"% = $"+fmtNum(gv(b.querySelector(".hcf"))));
+    } else if(tipo==="FIADOR"){
+      garLines.push(L+") FIADOR/A: "+esc(gu(b.querySelector(".fn")))+", VIVE EN CASA FAMILIAR DESDE HACE "+gv(b.querySelector(".fy"))+" AÑOS, UBICADA EN "+esc(gu(b.querySelector(".fd")))+".");
+    } else if(tipo==="PRENDA"){
+      garLines.push(L+") PRENDA: "+esc(gu(b.querySelector(".pb")))+", VALUADO EN $"+fmtNum(gv(b.querySelector(".pv")))+", COBERTURA "+gv(b.querySelector(".pp"))+"% = $"+fmtNum(gv(b.querySelector(".pc")))+".");
+    }
+  }
+  var garTxt=garLines.map(function(g){ return "\\par\\pard\\li360 "+g; }).join("");
+
+  var body="ASOCIADO # \\b "+esc(num)+"\\b0 ; \\b "+esc(nombre)+"\\b0 ; LINEA DE CREDITO \\b "+esc(linea)+"\\b0"+negTxt+", MONTO SOLICITADO \\b $"+fmtNum(monto)+"\\b0  PLAZO \\b "+plazo+"\\b0  MESES, TASA DE INTERES ANUAL \\b "+tasa+"%\\b0 , CUOTA MENSUAL DE \\b $"+fmtNum(cuota)+"\\b0  FORMA DE PAGO PAGO EN \\b "+esc(forma)+"\\b0 , FUENTE DE FONDOS: \\b "+esc(fuente)+"\\b0 , DESTINO: "+destTxt+".";
+  var rtf="{\\rtf1\\ansi\\deff0\n{\\fonttbl{\\f0\\froman\\fcharset0 Times New Roman;}}\n\\paperw12240\\paperh15840\\margl1800\\margr1800\\margt1440\\margb1440\n\\pard\\sa200\\sl276\\slmult1\\f0\\fs24 "+body+"\n\\par\n\\pard\\sa200\\f0\\fs24 \\b GARANTIA:\\b0\n"+garTxt+"\n\\par\n\\pard\\sa200\\f0\\fs24 EJECUTIVO (A): \\b "+esc(ejec)+"\\b0   AGENCIA: \\b "+esc(agencia)+"\\b0\n}";
+
+  var blob=new Blob([rtf],{type:"application/rtf"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download="credito_"+num+".rtf";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); },200);
+}
+
+/* ---- LIMPIAR ---- */
+function doClear(){
+  if(!confirm("¿Desea limpiar todos los campos?")) return;
+  document.querySelectorAll("input, select").forEach(function(el){ el.value=""; });
+  document.getElementById("destBox").innerHTML="";
+  document.getElementById("garBox").innerHTML="";
+}
+
+/* ---- EVENTOS ---- */
+document.getElementById("btnAddDest").onclick = addDest;
+document.getElementById("btnAddGar").onclick  = addGar;
+document.getElementById("btnClear").onclick   = doClear;
+document.getElementById("btnGen").onclick     = doGenerate;
+</script>
+</body>
+<footer>
+<p>© 2026 Comité de créditos ACECENTA de R.L.</p>
+</footer>
+</html>
